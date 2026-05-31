@@ -1,65 +1,42 @@
-import Image from "next/image";
+import Hero from '@/components/home/Hero'
+import Link from 'next/link'
+import { ArrR, ArrTr } from '@/components/ui/Icons'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <Hero />
+
+      {/* CTA strip */}
+      <section className="mt-[120px] max-w-[1280px] mx-auto px-7">
+        <div className="relative rounded-card-xl overflow-hidden px-[56px] py-[56px] grid grid-cols-1 nav:grid-cols-[1.6fr_auto] gap-9 items-center"
+          style={{ background: 'linear-gradient(160deg,#1C1814,#15120F)', color: '#F4EEDF' }}>
+          {/* Glow */}
+          <div className="absolute -right-[80px] -top-[80px] w-[340px] h-[340px] rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle,rgba(244,183,49,0.24),transparent 60%)', filter: 'blur(30px)' }} />
+          <div className="relative">
+            <h3 className="m-0 font-medium tracking-[-0.022em] leading-[1.1]"
+              style={{ fontSize: 'clamp(26px,3vw,40px)', maxWidth: '28ch' }}>
+              ¿Cobras por <span className="text-ember-grad font-semibold">Pago Móvil</span> todos los días?{' '}
+            </h3>
+            <p className="mt-[10px] mb-0 text-[14px] leading-[1.55] max-w-[48ch]" style={{ color: '#B6AE9F' }}>
+              Entonces YaCayó puede ayudarte a validar, conciliar y cerrar caja sin perder tiempo revisando capturas.
+            </p>
+          </div>
+          <div className="relative flex flex-col gap-[10px]">
+            <Link href="/nosotros"
+              className="bg-ember inline-flex items-center gap-[10px] h-12 px-5 rounded-xl text-white text-[13.5px] font-medium no-underline whitespace-nowrap"
+              style={{ boxShadow: '0 1px 0 rgba(255,255,255,0.25) inset, 0 10px 22px -8px rgba(217,64,42,0.55)' }}>
+              Conoce al equipo <ArrR />
+            </Link>
+            <Link href="/servicios"
+              className="inline-flex items-center gap-[10px] h-12 px-5 rounded-xl text-[13.5px] font-medium no-underline whitespace-nowrap border"
+              style={{ background: '#25201B', color: '#F4EEDF', borderColor: '#25201B' }}>
+              Ver servicios <ArrTr />
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+      </section>
+    </main>
+  )
 }
